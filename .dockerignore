@@ -1,0 +1,47 @@
+.git
+.venv
+__pycache__/
+*.pyc
+.env
+.env.*
+credentials.json
+token*.json
+*.db
+*.db-*
+datos/
+bak_*/
+*.bak-*
+*.log
+logs/
+*.zip
+*.xlsx
+*.pdf
+*.csv
+tests/
+.streamlit/secrets.toml
+deploy/
+
+# igual que .gcloudignore
+*.ipynb
+.ipynb
+01_modelo_iva.py
+app_old.py
+app_v2.py
+ui_v2.html
+alta.py
+cargar_test.py
+gen_test_*.py
+scripts/
+/auth.py
+/llm.py
+/motor.py
+/pipeline.py
+/google_sync.py
+/telegram_bot.py
+README.md
+landing/
+# nuevo frontend (rama redesign): no va en la imagen de Cloud Run
+redesign/
+
+# worktrees/config de Claude Code: nunca en la imagen
+.claude/

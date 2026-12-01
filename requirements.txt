@@ -1,0 +1,30 @@
+google-api-python-client==2.201.0
+google-auth==2.61.0
+google-auth-httplib2==0.4.4
+google-auth-oauthlib==1.5.0
+numpy==2.5.3
+ollama==0.6.3
+pandas==3.0.6
+pdfplumber==0.11.10
+pypdfium2==5.14.0   # PDFs escaneados -> imagen para la IA (core/motor.py)
+pillow==13.0.0   # 12.3.0: 24 CVE (TIFF/GIF/MSP/PDF...); core/imagenes.py limita formatos y píxeles
+python-dotenv==1.2.4
+python-telegram-bot[webhooks]==22.8
+reportlab==5.0.1
+requests==2.34.2
+google-genai>=2.31   # location='eu' -> endpoint multi-región
+psycopg[binary]>=3.2
+google-cloud-storage>=2.18
+cryptography>=42
+openpyxl==3.1.5
+xlrd==2.0.2
+odfpy==1.4.1
+python-docx==1.2.0
+pillow-heif==1.8.1
+stripe>=16
+qrcode==8.2
+zxing-cpp==3.1.1   # lee el QR oficial de las facturas recibidas (VeriFactu / TicketBAI): core/qr.py
+python-stdnum==2.2   # control de NIF-IVA de otros países de la UE (core/motor.py)
+starlette==1.7.0   # API v1 (api/)
+uvicorn==0.54.0
+python-multipart==0.0.32   # subidas multipart de la API v1

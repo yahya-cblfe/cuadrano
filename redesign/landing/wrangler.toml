@@ -1,0 +1,5 @@
+# Cloudflare Pages project for cuadrano.com (static landing). NOT deployed — see ../DEPLOY.md.
+# Pages serves /privacidad from privacidad.html and 404.html for unknown paths automatically.
+name = "cuadrano-landing"
+pages_build_output_dir = "."
+compatibility_date = "2026-10-01"

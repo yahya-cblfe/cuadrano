@@ -1,0 +1,12 @@
+// Worker cuadrano-app: la app nueva (redesign/app, export estático de Next.js) en app.cuadrano.com, solo ficheros.
+// Construir antes (desde redesign/app): NEXT_PUBLIC_API_MODE=live NEXT_PUBLIC_API_URL=https://api.cuadrano.com/v1 npx next build
+// y desplegar desde esta carpeta: npx wrangler@4 deploy. Cabeceras de seguridad: redesign/app/public/_headers (va en out/).
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "cuadrano-app",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "app.cuadrano.com/*", "zone_name": "cuadrano.com" }],
+  "assets": { "directory": "../../../redesign/app/out", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

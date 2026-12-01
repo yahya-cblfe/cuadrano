@@ -1,0 +1,33 @@
+.venv/
+datos/
+*.xlsx
+*.pdf
+credentials.json
+token.json
+facturas.db
+token*.json
+__pycache__/
+.env
+*.db
+bak_*/
+*.zip
+audit.csv
+reclasificacion.csv
+*.bak-*
+app.py.bak*
+.streamlit/secrets.toml
+*.log
+
+# wrangler (Cloudflare) local cache
+.wrangler/
+
+# secrets: never commit
+.env.*
+!.env.example
+auth.json
+service.json
+**/service.json
+*.pem
+id_rsa
+secrets.toml
+**/secrets.toml

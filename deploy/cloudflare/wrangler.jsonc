@@ -1,0 +1,27 @@
+// Worker cuadrano-proxy: sirve la web estática (redesign/landing, desde el 22-10-2026) en cuadrano.com y hace de proxy de
+// api.cuadrano.com a la API v1. app.cuadrano.com es ahora el Worker cuadrano-app (deploy/cloudflare/app); la app Streamlit
+// sigue en Cloud Run (cuadrano-web) para volver atrás: re-añadir aquí la ruta de app. y quitarla de cuadrano-app.
+// Desplegar (desde esta carpeta, tras `python tools/build_landing.py`):  npx wrangler@4 deploy
+// Ajustes copiados del Worker desplegado el 2026-10-16: el Worker se ejecuta antes que los assets (cabeceras de
+// seguridad en todo y app.cuadrano.com nunca sirve la landing) y sin redirecciones HTML automáticas (worker.js
+// pide /index.html directamente y hace él las URLs limpias y la 404).
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "cuadrano-proxy",
+  "main": "worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "cuadrano.com/*", "zone_name": "cuadrano.com" },
+    { "pattern": "www.cuadrano.com/*", "zone_name": "cuadrano.com" },
+    { "pattern": "api.cuadrano.com/*", "zone_name": "cuadrano.com" }
+  ],
+  "assets": {
+    "directory": "../../redesign/landing",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}

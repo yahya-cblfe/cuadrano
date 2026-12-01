@@ -1,0 +1,4 @@
+# Cloudflare Pages project for app.cuadrano.com (Next.js static export). NOT deployed — see ../DEPLOY.md.
+name = "cuadrano-app"
+pages_build_output_dir = "out"
+compatibility_date = "2026-10-01"
